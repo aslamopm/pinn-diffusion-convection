@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-11-28T12:39:45+00:00",
+  "command": "python run_bayes.py --outdir results/part6_bayes_v1",
+  "settings": {
+    "outdir": "results/part6_bayes_v1",
+    "n_real": 100,
+    "n_sbc": 500,
+    "seed": 6000,
+    "quick": false,
+    "overwrite": false,
+    "pe_true": 10.0,
+    "n_obs": 20,
+    "sigma": 0.02,
+    "pe_bounds": [
+      1.0,
+      100.0
+    ],
+    "rhat_max": 1.01,
+    "ess_min": 400.0,
+    "variants": {
+      "V1": {
+        "sigma": 0.02,
+        "prior_pe": "loguniform"
+      },
+      "V2": {
+        "sigma": 0.02,
+        "prior_pe": "uniform"
+      },
+      "V3": {
+        "sigma": null,
+        "prior_pe": "loguniform"
+      }
+    }
+  },
+  "versions": {
+    "python": "3.10.12",
+    "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.27",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.6.0+cpu",
+    "matplotlib": "3.10.9",
+    "torch_threads": 6
+  },
+  "git_commit": "55832de4f8832f68abcc2618bd40db99e8c57489-dirty"
+}

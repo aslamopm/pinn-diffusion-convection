@@ -52,3 +52,29 @@ Rules (before the run): noise-free relative error below 1%; noisy estimate withi
 | B perturbed-data ensemble, plain | 45/50 | 0.90 | [0.786, 0.957] | yes | 0.5556 |
 | B perturbed-data ensemble, corrected | 48/50 | 0.96 | [0.865, 0.989] | yes | 0.6726 |
 | C least squares | 48/50 | 0.96 | [0.865, 0.989] | yes | 0.5484 |
+
+## Part 6: Bayesian posterior for Pe, v1, realisations 0-99, 5,000 draws per chain
+Rules (before each run): R1 R-hat < 1.01 and bulk ESS > 400; R2 agreement with the exact grid posterior in at least 95% of realisations; R3 simulation-based calibration chi-square test. R4 coverage reported as measured.
+
+- R1 converged: V1 100/100, V2 100/100, V3 100/100; calibration fits 500
+- R2 agreement with grid: V1 98/100, V3 92/100 (FAIL)
+- R3 simulation-based calibration (V1): log_pe p = 0.942 (pass)
+- prior sensitivity: median shift of interval ends 0.066 posterior sd
+
+| variant | covered | Wilson 95% interval | contains 0.95 | median half-width |
+|---|---|---|---|---|
+| V1 sigma known, Pe log-uniform | 95/100 | [0.888, 0.978] | yes | 0.5468 |
+| V2 sigma known, Pe uniform | 94/100 | [0.875, 0.972] | yes | 0.5455 |
+| V3 sigma unknown, Pe log-uniform | 93/100 | [0.863, 0.966] | yes | 0.5679 |
+
+## Part 6: Bayesian posterior for Pe, v2, realisations 100-199 (not used before), 25,000 draws per chain
+Rules (before each run): R1 R-hat < 1.01 and bulk ESS > 400; R2 agreement with the exact grid posterior in at least 95% of realisations; R3 simulation-based calibration chi-square test. R4 coverage reported as measured.
+
+- R1 converged: V1 100/100, V3 100/100; calibration fits 297
+- R2 agreement with grid: V1 100/100, V3 100/100 (pass)
+- R3 simulation-based calibration (V3): log_pe p = 0.744 (pass); log_sigma p = 0.835 (pass)
+
+| variant | covered | Wilson 95% interval | contains 0.95 | median half-width |
+|---|---|---|---|---|
+| V1 sigma known, Pe log-uniform | 94/100 | [0.875, 0.972] | yes | 0.5428 |
+| V3 sigma unknown, Pe log-uniform | 95/100 | [0.888, 0.978] | yes | 0.5799 |

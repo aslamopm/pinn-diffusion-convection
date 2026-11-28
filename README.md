@@ -21,6 +21,7 @@ with exact solution f(x) = (exp(Pe x) − 1) / (exp(Pe) − 1). For large Pe a b
 | 3 | PINN with known Pe against the same network fitted to the data only | exact solution |
 | 4 | Inverse PINN: Pe trained together with the network | weighted nonlinear least squares of the exact solution family |
 | 5 | 95% intervals for Pe from (A) an ensemble that differs only in initialisation, (B) an ensemble trained on perturbed copies of the data, (C) least squares | coverage over 50 noise realisations, with Wilson intervals |
+| 6 | Bayesian posterior for Pe by adaptive random-walk Metropolis (σ known or unknown; two priors) | exact posterior on a grid; R-hat and effective sample size; simulation-based calibration; coverage over 100 realisations |
 
 Benchmark data for parts 3–5: 20 equally spaced interior points, exact solution at Pe = 10 plus Gaussian noise with σ = 0.02.
 
@@ -46,12 +47,27 @@ The full tables are in [`results.md`](results.md), generated from the JSON files
 
     All three came out as predicted before the run. The corrected interval is about 20% wider than least squares (median half-width 0.67 against 0.55), which is the cost of a 10-member ensemble.
   - With 50 realisations the check has 80% power only against coverage below about 0.84, so it rules out large shortfalls, not small ones.
+- **Part 6.** Bayesian posterior for Pe by adaptive random-walk Metropolis, 4 chains started from the prior. Three variants: V1 with σ known, V2 with σ known and a uniform rather than log-uniform prior, V3 with σ unknown.
+  - v1, realisations 0–99, 5,000 draws per chain:
+    - All 300 fits converged (R-hat < 1.01, bulk ESS > 400).
+    - Agreement with the exact grid posterior: V1 98/100, V3 92/100. The rule was at least 95, so **R2 failed for V3**.
+    - Simulation-based calibration (V1, 500 data sets): p = 0.94.
+    - Coverage: V1 95/100, V2 94/100, V3 93/100. The choice of prior moved the interval ends by 0.066 posterior sd.
+  - Diagnosis (`diag_part6.py`): Monte Carlo error. The disagreements were centred on zero with mixed signs and the predicted spread. Refining the grid changed nothing, and ten times more draws shrank the failed cases about √10-fold. The v1 rule set a 0.1 sd accuracy target without enough draws to meet it in two dimensions.
+  - v2, realisations 100–199, not used before; post-hoc, with 25,000 draws per chain and the same 0.1 sd target:
+    - Agreement with the grid: V1 100/100, V3 100/100.
+    - Calibration of the two-parameter model (300 data sets, Pe and σ both drawn from their priors): p = 0.74 for Pe, 0.84 for σ.
+    - Coverage: V1 94/100, V3 95/100.
+    - 297 of 300 calibration fits met the convergence rule; the prediction was all of them. The three that did not are kept in the calibration test.
+
+![Part 6: posterior against the exact grid, and calibration ranks](results/part6_bayes_v2/part6_bayes.png)
 
 ## Limitations
 
 - One-dimensional, linear, with a closed-form solution; one noise level and one sampling design.
 - The hard boundary conditions (part 2), the inverse training schedule (part 4) and the ensemble correction (part 5) were adopted after seeing earlier results. Each is labelled post-hoc in the code and was checked on cases not used to choose it.
-- Coverage is estimated from 50 realisations per check, so small departures from 95% would go undetected.
+- Coverage is estimated from 50–100 realisations per check, so small departures from 95% would go undetected.
+- The posterior-agreement tolerance in part 6 (0.1 posterior sd) was met only after the number of draws was increased; this change was made post-hoc and checked on new realisations.
 - A PINN is not the efficient way to solve this problem; finite differences and least squares are faster and as accurate. The point is to test the machine-learning methods where the answer is known.
 
 ## How to run
@@ -72,10 +88,11 @@ python run_baseline.py --outdir results/part3_baseline_v1 --workers 6
 python run_inverse.py --outdir results/part4_inverse_v1
 python run_uq.py --outdir results/part5_uq_v1 --workers 6
 python run_uq.py --first-real 50 --methods rml,nls --outdir results/part5_uq_v2_confirm --workers 6
+python run_bayes.py --outdir results/part6_bayes_v1
 python make_results.py
 ```
 
-Each run writes a `manifest.json` with the command, settings, package versions and Git commit, and refuses to overwrite an existing results folder. Part 5 takes about 80 minutes on 6 CPU workers.
+Each run writes a `manifest.json` with the command, settings, package versions and Git commit, and refuses to overwrite an existing results folder. Part 5 takes about 80 minutes on 6 CPU workers; part 6 takes a few minutes and needs only NumPy and SciPy.
 
 Code written with AI assistance; design, review and testing by the author.
 
@@ -87,6 +104,10 @@ Code written with AI assistance; design, review and testing by the author.
 - Wang, S., Teng, Y. & Perdikaris, P. (2021). Understanding and mitigating gradient flow pathologies in physics-informed neural networks. *SIAM J. Sci. Comput.* 43(5), A3055–A3081. doi:10.1137/20M1318043
 - Lakshminarayanan, B., Pritzel, A. & Blundell, C. (2017). Simple and scalable predictive uncertainty estimation using deep ensembles. *NeurIPS* 30.
 - Bardsley, J. M., Solonen, A., Haario, H. & Laine, M. (2014). Randomize-then-optimize: a method for sampling from posterior distributions in nonlinear inverse problems. *SIAM J. Sci. Comput.* 36(4), A1895–A1910. doi:10.1137/140964023
+- Haario, H., Saksman, E. & Tamminen, J. (2001). An adaptive Metropolis algorithm. *Bernoulli* 7(2), 223–242.
+- Andrieu, C. & Thoms, J. (2008). A tutorial on adaptive MCMC. *Stat. Comput.* 18, 343–373. doi:10.1007/s11222-008-9110-y
+- Vehtari, A., Gelman, A., Simpson, D., Carpenter, B. & Bürkner, P.-C. (2021). Rank-normalization, folding, and localization: an improved R̂ for assessing convergence of MCMC. *Bayesian Anal.* 16(2), 667–718. doi:10.1214/20-BA1221
+- Talts, S., Betancourt, M., Simpson, D., Vehtari, A. & Gelman, A. (2018). Validating Bayesian inference algorithms with simulation-based calibration. arXiv:1804.06788
 - Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *J. Am. Stat. Assoc.* 22, 209–212.
 - Glorot, X. & Bengio, Y. (2010). Understanding the difficulty of training deep feedforward neural networks. *AISTATS*, PMLR 9, 249–256.
 
