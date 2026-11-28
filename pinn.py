@@ -41,9 +41,25 @@ class MLP(nn.Module):
         return self.net(x)
 
 
-def make_model(seed: int, width: int = 32, depth: int = 3) -> MLP:
+class HardBC(nn.Module):
+    """f(x) = x + x (1 - x) N(x): meets f(0) = 0 and f(1) = 1 exactly for any network N
+    (trial-function form of Lagaris, Likas & Fotiadis 1998, IEEE Trans. Neural Netw. 9, 987)."""
+
+    def __init__(self, inner: nn.Module):
+        super().__init__()
+        self.inner = inner
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x + x * (1.0 - x) * self.inner(x)
+
+
+def make_model(seed: int, width: int = 32, depth: int = 3, hard_bc: bool = False) -> nn.Module:
+    """Same seed gives the same inner network whether or not the boundary conditions are hard."""
     torch.manual_seed(seed)
-    return MLP(width, depth).to(DTYPE)
+    model: nn.Module = MLP(width, depth)
+    if hard_bc:
+        model = HardBC(model)
+    return model.to(DTYPE)
 
 
 def collocation_points(n: int) -> torch.Tensor:

@@ -86,3 +86,23 @@ def test_training_reaches_pass_mark_at_pe1():
     train(m, lambda: physics_loss(m, x_col, 1.0), adam_steps=3000, lbfgs_steps=500)
     x = np.linspace(0, 1, 1001)
     assert np.max(np.abs(predict(m, x) - analytic(x, 1.0))) < 1e-3
+
+
+def test_hard_bc_meets_boundaries_exactly_before_training():
+    m = make_model(0, hard_bc=True)
+    assert torch.max(torch.abs(boundary_error(m))).item() < 1e-15
+
+
+def test_hard_bc_cannot_be_constant():
+    # planted check: a constant f cannot satisfy f(0) = 0 and f(1) = 1 together
+    m = make_model(3, hard_bc=True)
+    f = predict(m, np.array([0.0, 1.0]))
+    assert f[1] - f[0] == pytest.approx(1.0, abs=1e-15)
+
+
+def test_hard_bc_training_reaches_pass_mark_at_pe1():
+    m = make_model(0, hard_bc=True)
+    x_col = collocation_points(128)
+    train(m, lambda: physics_loss(m, x_col, 1.0), adam_steps=3000, lbfgs_steps=500)
+    x = np.linspace(0, 1, 1001)
+    assert np.max(np.abs(predict(m, x) - analytic(x, 1.0))) < 1e-3

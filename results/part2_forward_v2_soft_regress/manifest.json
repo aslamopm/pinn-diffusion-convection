@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-11-28T01:37:51+00:00",
+  "command": "python run_forward.py --pe 50 --outdir results/part2_forward_v2_soft_regress",
+  "settings": {
+    "outdir": "results/part2_forward_v2_soft_regress",
+    "pe": [
+      50.0
+    ],
+    "seed": 0,
+    "width": 32,
+    "depth": 3,
+    "n_col": 256,
+    "adam_steps": 5000,
+    "lr": 0.001,
+    "lbfgs_steps": 1000,
+    "w_bc": 1.0,
+    "bc": "soft",
+    "overwrite": false
+  },
+  "versions": {
+    "python": "3.10.12",
+    "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.27",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.6.0+cpu",
+    "matplotlib": "3.10.9",
+    "torch_threads": 6
+  },
+  "git_commit": "4e033b372a364520c153a68b0ba9db6e8af68e16-dirty"
+}
