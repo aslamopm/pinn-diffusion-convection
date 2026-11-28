@@ -1,0 +1,148 @@
+{
+  "rows": [
+    {
+      "realisation": 0,
+      "data_only_rms": 0.028251792616756418,
+      "data_only_max": 0.08178207295718781,
+      "physics_rms": 1.1347827877570598e-05,
+      "physics_max": 1.862730102720339e-05
+    },
+    {
+      "realisation": 1,
+      "data_only_rms": 0.1324766267336964,
+      "data_only_max": 0.7753251662821466,
+      "physics_rms": 1.583131695628094e-05,
+      "physics_max": 2.4660260713127435e-05
+    },
+    {
+      "realisation": 2,
+      "data_only_rms": 0.019380011146595117,
+      "data_only_max": 0.05541507648589674,
+      "physics_rms": 1.2387889740822936e-05,
+      "physics_max": 1.9244424499485768e-05
+    },
+    {
+      "realisation": 3,
+      "data_only_rms": 0.019206244835340756,
+      "data_only_max": 0.04514672456673646,
+      "physics_rms": 2.054721358773044e-06,
+      "physics_max": 3.9673573230258885e-06
+    },
+    {
+      "realisation": 4,
+      "data_only_rms": 0.027939215331867804,
+      "data_only_max": 0.12220668878253334,
+      "physics_rms": 4.727301389261623e-06,
+      "physics_max": 7.222736643969219e-06
+    },
+    {
+      "realisation": 5,
+      "data_only_rms": 0.0692151447020894,
+      "data_only_max": 0.2696518893347237,
+      "physics_rms": 1.2926561983939161e-05,
+      "physics_max": 1.9420475120650316e-05
+    },
+    {
+      "realisation": 6,
+      "data_only_rms": 0.019030272221428154,
+      "data_only_max": 0.037313021883265456,
+      "physics_rms": 3.723254963534349e-06,
+      "physics_max": 5.5614598946557335e-06
+    },
+    {
+      "realisation": 7,
+      "data_only_rms": 0.14985538991961608,
+      "data_only_max": 0.9665967476205801,
+      "physics_rms": 1.3820438176516733e-05,
+      "physics_max": 2.184452493379785e-05
+    },
+    {
+      "realisation": 8,
+      "data_only_rms": 0.027715203622260234,
+      "data_only_max": 0.10257342752548582,
+      "physics_rms": 1.4816248916139653e-05,
+      "physics_max": 2.2445061834758945e-05
+    },
+    {
+      "realisation": 9,
+      "data_only_rms": 0.07895665121684473,
+      "data_only_max": 0.5278673540873573,
+      "physics_rms": 8.298704903132737e-06,
+      "physics_max": 1.2062131011019925e-05
+    },
+    {
+      "realisation": 10,
+      "data_only_rms": 0.10714273379209889,
+      "data_only_max": 0.6601420257343382,
+      "physics_rms": 2.3632163380335034e-06,
+      "physics_max": 5.041666105987108e-06
+    },
+    {
+      "realisation": 11,
+      "data_only_rms": 0.1414706507540976,
+      "data_only_max": 0.5330777815884786,
+      "physics_rms": 6.6554568240704445e-06,
+      "physics_max": 1.0250279197016043e-05
+    },
+    {
+      "realisation": 12,
+      "data_only_rms": 0.2879061930612246,
+      "data_only_max": 1.6553627643896636,
+      "physics_rms": 6.284978432908951e-06,
+      "physics_max": 8.95976226184328e-06
+    },
+    {
+      "realisation": 13,
+      "data_only_rms": 0.038521182637733575,
+      "data_only_max": 0.15329714829267105,
+      "physics_rms": 2.2776118919969202e-05,
+      "physics_max": 3.4781631945278446e-05
+    },
+    {
+      "realisation": 14,
+      "data_only_rms": 0.05005255440408213,
+      "data_only_max": 0.34214298994414405,
+      "physics_rms": 2.0636191971078088e-06,
+      "physics_max": 3.911887391479414e-06
+    },
+    {
+      "realisation": 15,
+      "data_only_rms": 0.1568222832587946,
+      "data_only_max": 0.675993627565874,
+      "physics_rms": 6.162731913051395e-06,
+      "physics_max": 9.768963587480917e-06
+    },
+    {
+      "realisation": 16,
+      "data_only_rms": 0.0204591340778907,
+      "data_only_max": 0.06589003569368955,
+      "physics_rms": 1.1243230689946574e-05,
+      "physics_max": 1.8301145081223158e-05
+    },
+    {
+      "realisation": 17,
+      "data_only_rms": 0.019238492624785584,
+      "data_only_max": 0.04954015299600856,
+      "physics_rms": 1.1725890481045383e-05,
+      "physics_max": 1.802368602551313e-05
+    },
+    {
+      "realisation": 18,
+      "data_only_rms": 0.07072265116036161,
+      "data_only_max": 0.3564796935492088,
+      "physics_rms": 1.252528923710135e-05,
+      "physics_max": 1.987172377734825e-05
+    },
+    {
+      "realisation": 19,
+      "data_only_rms": 0.00880395037040248,
+      "data_only_max": 0.02330500103705211,
+      "physics_rms": 1.3518546459845858e-05,
+      "physics_max": 2.1830282816145963e-05
+    }
+  ],
+  "wins": 20,
+  "n": 20,
+  "predicted_wins": 18,
+  "seconds": 65.85438645300019
+}

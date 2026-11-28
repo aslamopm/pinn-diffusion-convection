@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-11-28T02:56:31+00:00",
+  "command": "python run_uq.py --outdir results/part5_uq_v1 --workers 6",
+  "settings": {
+    "outdir": "results/part5_uq_v1",
+    "n_real": 50,
+    "m_init": 5,
+    "m_rml": 10,
+    "workers": 6,
+    "overwrite": false,
+    "pe_true": 10.0,
+    "n_obs": 20,
+    "sigma": 0.02,
+    "schedule": {
+      "adam_steps": 3000,
+      "lr": 0.001,
+      "lbfgs_steps": 5000
+    },
+    "n_col": 128,
+    "z": 1.959964
+  },
+  "versions": {
+    "python": "3.10.12",
+    "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.27",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.6.0+cpu",
+    "matplotlib": "3.10.9",
+    "torch_threads": 6
+  },
+  "git_commit": "868ea4332a4f2996fdaeb62d9f68a30436f0af33-dirty"
+}

@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-11-28T02:47:56+00:00",
+  "command": "python run_baseline.py --outdir results/part3_baseline_v1 --workers 6",
+  "settings": {
+    "outdir": "results/part3_baseline_v1",
+    "n_real": 20,
+    "workers": 6,
+    "overwrite": false,
+    "pe_true": 10.0,
+    "n_obs": 20,
+    "sigma": 0.02,
+    "schedule": {
+      "adam_steps": 3000,
+      "lr": 0.001,
+      "lbfgs_steps": 500
+    },
+    "n_col": 128
+  },
+  "versions": {
+    "python": "3.10.12",
+    "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.27",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.6.0+cpu",
+    "matplotlib": "3.10.9",
+    "torch_threads": 6
+  },
+  "git_commit": "868ea4332a4f2996fdaeb62d9f68a30436f0af33-dirty"
+}
