@@ -44,3 +44,11 @@ Rules (before the run): noise-free relative error below 1%; noisy estimate withi
 | A init-only ensemble, plain | 6/50 | 0.12 | [0.056, 0.238] | no | 0.0357 |
 | B perturbed-data ensemble, plain | 44/50 | 0.88 | [0.762, 0.944] | no | 0.5285 |
 | C least squares | 47/50 | 0.94 | [0.838, 0.979] | yes | 0.5423 |
+
+## Part 5: 95% intervals for Pe, v2 confirmation, realisations 50-99 (not used before)
+
+| method | covered | coverage | Wilson 95% interval | contains 0.95 | median half-width |
+|---|---|---|---|---|---|
+| B perturbed-data ensemble, plain | 45/50 | 0.90 | [0.786, 0.957] | yes | 0.5556 |
+| B perturbed-data ensemble, corrected | 48/50 | 0.96 | [0.865, 0.989] | yes | 0.6726 |
+| C least squares | 48/50 | 0.96 | [0.865, 0.989] | yes | 0.5484 |

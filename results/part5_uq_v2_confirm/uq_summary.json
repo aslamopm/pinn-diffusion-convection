@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "rml": {
+      "covered": 45,
+      "n": 50,
+      "coverage": 0.9,
+      "wilson": [
+        0.7863976845138676,
+        0.956524235343241
+      ],
+      "median_half_width": 0.5555927845260609,
+      "contains_0.95": true
+    },
+    "rml_corr": {
+      "covered": 48,
+      "n": 50,
+      "coverage": 0.96,
+      "wilson": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "median_half_width": 0.6725547111501098,
+      "contains_0.95": true
+    },
+    "nls": {
+      "covered": 48,
+      "n": 50,
+      "coverage": 0.96,
+      "wilson": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "median_half_width": 0.5483533768714103,
+      "contains_0.95": true
+    }
+  },
+  "seconds": 3455.463711401004,
+  "realisations": [
+    50,
+    99
+  ]
+}
