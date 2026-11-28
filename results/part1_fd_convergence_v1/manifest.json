@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-11-28T01:08:59+00:00",
+  "command": "python run_convergence.py --outdir results/part1_fd_convergence_v1",
+  "settings": {
+    "pes": [
+      1.0,
+      10.0,
+      50.0
+    ],
+    "grids": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "order_band": [
+      1.9,
+      2.1
+    ]
+  },
+  "versions": {
+    "python": "3.10.12",
+    "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.27",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.6.0+cpu",
+    "matplotlib": "3.10.9",
+    "torch_threads": 6
+  },
+  "git_commit": null
+}
